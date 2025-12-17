@@ -1,0 +1,65 @@
+@page "/Wiki/Department/{department:alpha?}"
+@using CompanyWiki.Pages
+@model CompanyWiki.Pages.DepartmentModel
+@{
+    ViewData["Title"] = $"{Model.DepartmentName} Department Wiki";
+}
+
+<div class="container">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Index">Wiki Home</a></li>
+            <li class="breadcrumb-item active">@Model.DepartmentName</li>
+        </ol>
+    </nav>
+
+    <h1>@Model.DepartmentName Department Wiki</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Categories?.Any() == true)
+    {
+        <div class="row">
+            <div class="col-md-3">
+                <h4>Categories</h4>
+                <div class="list-group">
+                    @foreach (var category in Model.Categories)
+                    {
+                        <a class="list-group-item list-group-item-action" href="/Wiki/Department/@Model.DepartmentName/@category"> 
+                            @category
+                        </a>
+                    }
+                </div>
+
+                <div class="mt-3">
+                    <h5>Other Departments</h5>
+                    <div class="btn-group-vertical" role="group">
+                        <a class="btn btn-outline-primary btn-sm" href="/Wiki/Department/IT">IT</a>
+                        <a class="btn btn-outline-primary btn-sm" href="/Wiki/Department/HR">HR</a>
+                        <a class="btn btn-outline-primary btn-sm" href="/Wiki/Department/Marketing">Marketing</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <h4>All Articles</h4>
+                @foreach (var article in Model.Articles)
+                {
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">@article.Title</h5>
+                            <p class="card-text">@article.Content</p>
+                            <div class="d-flex justify-content-between">
+                                <span class="badge bg-secondary">@article.Category</span>
+                                <small class="text-muted">By @article.Author - @article.LastUpdated.ToString("MMM dd, yyyy")</small>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

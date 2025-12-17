@@ -1,0 +1,30 @@
+@page "/Archives"
+@model CompanyWiki.Pages.ArchivesModel
+@{
+    ViewData["Title"] = "Wiki Archives";
+}
+
+<div class="container">
+    <h1>Wiki Archives</h1>
+    <p class="lead">Browse articles organized by year</p>
+    <div class="col-md-9">
+        @foreach (var yearGroup in Model.ArticlesByYear.OrderByDescending(y => y.Key))
+        {
+            <h3>@yearGroup.Key</h3>
+            <div class="row">
+                @foreach (var article in yearGroup.Value.OrderByDescending(a => a.LastUpdated))
+                {
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <h6 class="card-title">@article.Title</h6>
+                                <p class="card-text small">@article.Department - @article.Category</p>
+                                <p class="card-text"><small class="text-muted">@article.LastUpdated.ToString("MMM dd, yyyy")</small></p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

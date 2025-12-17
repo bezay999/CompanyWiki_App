@@ -1,0 +1,48 @@
+@page "/Wiki/Department/{department:alpha?}/{category:alpha?}"
+@model CompanyWiki.Pages.CategoryModel
+@{
+    ViewData["Title"] = $"{Model.DepartmentName} - {Model.CategoryName}";
+}
+
+<div class="container">
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-page="/Index">Wiki Home</a></li>
+            <li class="breadcrumb-item"><a asp-page="/Department" asp-route-department="@Model.DepartmentName">@Model.DepartmentName</a></li>
+            <li class="breadcrumb-item active">@Model.CategoryName</li>
+        </ol>
+    </nav>
+
+    <h1>@Model.DepartmentName - @Model.CategoryName</h1>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Articles?.Any() == true)
+    {
+        @foreach (var article in Model.Articles)
+        {
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>@article.Title</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@article.Content</p>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">Author: @article.Author</span>
+                        <span class="text-muted">Last Updated: @article.LastUpdated.ToString("MMM dd, yyyy")</span>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+
+    <div class="mt-4">
+        <a asp-page="/Department" asp-route-department="@Model.DepartmentName" class="btn btn-secondary">
+            Back to @Model.DepartmentName Department
+        </a>
+    </div>
+</div>

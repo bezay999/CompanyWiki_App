@@ -1,0 +1,53 @@
+@page "/Search/{category}/{year:int?}"
+@model CompanyWiki.Pages.FilteredSearchModel
+@{
+    ViewData["Title"] = "Filtered Search Results";
+}
+
+<div class="container">
+    <h1>Filtered Search Results</h1>
+    
+    <div class="alert alert-info">
+        <strong>Search Criteria:</strong> 
+        Category: @Model.Category
+        @if (Model.Year.HasValue)
+        {
+            <span> | Year: @Model.Year</span>
+        }
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-warning">@Model.ErrorMessage</div>
+    }
+
+    @if (Model.Results?.Any() == true)
+    {
+        <p>Found @Model.Results.Count result(s)</p>
+        
+        @foreach (var article in Model.Results.OrderByDescending(a => a.LastUpdated))
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">@article.Title</h5>
+                    <p class="card-text">@article.Content</p>
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <a asp-page="/Department" asp-route-department="@article.Department" class="badge bg-primary text-decoration-none">@article.Department</a>
+                            <span class="badge bg-secondary">@article.Category</span>
+                        </div>
+                        <div>
+                            <span class="text-muted">@article.Author</span>
+                            <span class="text-muted">@article.LastUpdated.ToString("MMM dd, yyyy")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+
+    <div class="mt-4">
+        <a asp-page="/Search" class="btn btn-secondary">Back to Search</a>
+        <a asp-page="/WikiHome" class="btn btn-outline-secondary">Wiki Home</a>
+    </div>
+</div>
